@@ -1,15 +1,18 @@
 const addBookmarkBtn = document.querySelector("#addBookmarkBtn");
 const inp = document.querySelector("#bookmarkInput");
-const listTry = document.querySelector('#bookmarkList');
+const listTry = document.querySelector("#bookmarkList");
 console.log(listTry);
 
-let arrayBook = [];
+let arrayBook = JSON.parse(localStorage.getItem("library")) || [];
+
+render();
 
 addBookmarkBtn.addEventListener("click", (event) => {
   const inpvalue = inp.value.trim();
 
   if (inpvalue) {
     arrayBook.push(inpvalue);
+    localStorage.setItem("library", JSON.stringify(arrayBook));
     inp.value = "";
     render();
   }
@@ -17,31 +20,30 @@ addBookmarkBtn.addEventListener("click", (event) => {
 });
 
 function render() {
-    // console.log();
-    
-  listTry.innerHTML = arrayBook.map((item, index) => {
-    
-    console.log('hello');
-    
+  // console.log();
+
+  listTry.innerHTML = arrayBook
+    .map((item, index) => {
+      console.log("hello");
+
       return `<li id="${index}">
-        <a href="${item}">${item}</a>
-        <button class="delete" type="button">delete</button>
-        </li>`;
+      <a href="${item}">${item}</a>
+      <button class="delete" type="button">delete</button>
+      </li>`;
     })
     .join("");
 }
 
-listTry.addEventListener('click', event => {
-    // console.log(event.target);
-    
-    if (event.target.classList.contains('delete')) {
-        const li = Number(event.target.parentNode.id);
-        arrayBook.splice(li, 1);
-        render();
-        
-        
-    }
-})
+listTry.addEventListener("click", (event) => {
+  // console.log(event.target);
+
+  if (event.target.classList.contains("delete")) {
+    const li = Number(event.target.parentNode.id);
+    arrayBook.splice(li, 1);
+    localStorage.setItem("library", JSON.stringify(arrayBook));
+    render();
+  }
+});
 
 // render();
 
